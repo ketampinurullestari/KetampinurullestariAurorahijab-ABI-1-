@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Hijab | Official Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap)" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header & Logo -->
+    <header>
+        <div class="container logo-container">
+            <h1 class="logo">AURORA<span>HIJAB</span></h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Koleksi</a></li>
+                    <li><a href="#" onclick="toggleCart()">Keranjang (<span id="cart-count">0</span>)</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Kecantikan dalam Kesederhanaan</h2>
+            <p>Koleksi Hijab Premium untuk Kenyamanan Aktivitasmu</p>
+            <a href="#products" class="btn">Belanja Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section id="products" class="container">
+        <h2 class="section-title">Produk Unggulan</h2>
+        <div class="product-grid" id="product-list">
+            <!-- Produk akan di-render oleh JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cart Sidebar / Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2>Keranjang Belanja</h2>
+            <div id="cart-items">
+                <p>Keranjang masih kosong.</p>
+            </div>
+            <hr>
+            <div class="cart-total">
+                Total: <span id="total-price">Rp 0</span>
+            </div>
+            <button class="btn btn-full" onclick="showCheckout()" id="btn-checkout" style="display:none;">Lanjut ke Pemesanan</button>
+        </div>
+    </div>
+
+    <!-- Checkout Section -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">&times;</span>
+            <h2>Formulir Pengiriman</h2>
+            <form id="shipping-form">
+                <input type="text" id="cust-name" placeholder="Nama Lengkap" required>
+                <input type="tel" id="cust-phone" placeholder="Nomor Telepon (WhatsApp)" required>
+                <textarea id="cust-address" placeholder="Alamat Lengkap Pengiriman" required></textarea>
+                
+                <div class="payment-info">
+                    <p>Metode Pembayaran: <strong>Virtual Account SeaBank</strong></p>
+                    <p>Total Bayar: <strong id="checkout-total">Rp 0</strong></p>
+                </div>
+                
+                <button type="submit" class="btn btn-full">Bayar Sekarang</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content text-center">
+            <div class="success-icon">✔️</div>
+            <h2>Instruksi Pembayaran</h2>
+            <p>Silahkan transfer sesuai nominal berikut:</p>
+            <div class="va-box">
+                <p>Nominal: <strong id="final-amount"></strong></p>
+                <p>Bank: <strong>SeaBank</strong></p>
+                <p>No. VA/Rekening: <strong>901290732553</strong></p>
+                <p>A/N: <strong>Aurora Hijab Store</strong></p>
+            </div>
+            <p><small>*Pesanan akan diproses otomatis setelah transfer dikonfirmasi.</small></p>
+            <button class="btn" onclick="location.reload()">Selesai & Tutup</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Aurora Hijab. All Rights Reserved.</p>
+            <p>Kontak: 08987020983 | Instagram: https://www.instagram.com/nurllst_?igsh=MTA0dXVoaGhoZXk3MQ==</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+:root {
+    --primary: <div id="a38b7a"></div>;
+    --dark: #333;
+    --light: <div id="f9f9f9"></div>;
+}
+
+body {
+    font-family: 'Poppins', <sans-serif></sans-serif>;
+    margin: 0;
+    color: var(--text-dark);
+    scroll-behavior: Smooth;
+}
+
+.container { width: 85%; margin: auto; }
+
+/* Header */
+header {
+    background: --white;
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky; top: 0; z-index: 100;
+}
+
+.logo-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 600; color: var(--primary); margin: 0; }
+.logo span { color: #555; }
+
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav a { text-decoration: none; color: #444; font-weight: 400; }
+
+/* Hero Section */
+.hero {
+    height: 70vh;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('[images.unsplash.com](logo 1.jpeg)') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h2 { font-size: 3rem; margin-bottom: 10px; }
+
+/* Product Grid */
+.section-title { text-align: center; margin: 40px 0; }
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.product-card {
+    background: --white;
+    border: 1px solid <div id="eee"></div>;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.product-card img { width: 100%; border-radius: 8px; }
+.price { color: var(--primary); font-weight: 600; font-size: 1.2rem; }
+
+select { width: 100%; padding: 8px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+
+.btn {
+    background: var(--primary); color: --white; border: none;
+    padding: 10px 20px; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block;
+}
+
+.btn-full { width: 100%; margin-top: 10px; }
+
+/* Modal */
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+    width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: --white; margin: 5% auto; padding: 30px;
+    width: 90%; max-width: 500px; border-radius: 10px; position: relative;
+}
+
+.close { position: absolute; right: 20px; top: 10px; font-size: 28px; cursor: pointer; }
+
+input, textarea { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+
+.va-box { background: <div id="f0f0f0"></div>; padding: 15px; border-radius: 8px; margin: 20px 0; border: 2px dashed var(--primary); }
+
+.text-center { text-align: center; }
+.success-icon { font-size: 50px; color: green; margin-bottom: 10px; }
+
+footer { background: #333; color: white; text-align: center; padding: 30px 0; margin-top: 50px; }
+// Data Produk
+const products = [
+    {
+        id: 1,
+        name: "Pashmina Viscose Premium",
+        price: 85000,
+        category: "Pashmina",
+        image: "<div vc.premium.jpeg=""></div>"
+    },
+    {
+        id: 2,
+        name: "Pashmina Viscose Basic",
+        price: 65000,
+        category: "Pashmina",
+        image: "<div vc.basic.jpeg=""></div>"
+    },
+    {
+        id: 3,
+        name: "Pashmina ceruty Series",
+        price: 55000,
+        category: "Pashmina",
+        image: "<div p.ceru.jpeg=""></div>"
+    }
+];
+
+let cart = [];
+const colors = ["Brownie", "Mauve", "Black", "Frapucino"];
+
+// Render Produk ke Halaman
+function displayProducts() {
+    const productList = document.getElementById('product-list');
+    productList.innerHTML = products.map(product => `
+        <div class="product-card">
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            <p><small>${product.category}</small></p>
+            <p class="price">Rp ${product.price.toLocaleString()}</p>
+            
+            <label>Pilih Warna:</label>
+            <select id="color-${product.id}">
+                ${colors.map(c => `<option value="${c}">${c}</option>`).join('')}
+            </select>
+            
+            <button class="btn btn-full" onclick="addToCart(${product.id})">Tambah ke Keranjang</button>
+        </div>
+    `).join('');
+}
+
+// Fungsi Tambah ke Keranjang
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const selectedColor = document.getElementById(`color-${productId}`).value;
+    
+    cart.push({
+        ...product,
+        selectedColor: selectedColor,
+        uniqueId: Date.now() // Untuk identitas unik di keranjang
+    });
+    
+    updateCart();
+    alert(`${product.name} (${selectedColor}) berhasil masuk keranjang!`);
+}
+
+// Update UI Keranjang
+function updateCart() {
+    const cartCount = document.getElementById('cart-count');
+    const cartItems = document.getElementById('cart-items');
+    const totalPrice = document.getElementById('total-price');
+    const btnCheckout = document.getElementById('btn-checkout');
+    
+    cartCount.innerText = cart.length;
+    
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p>Keranjang masih kosong.</p>';
+        btnCheckout.style.display = 'none';
+        totalPrice.innerText = 'Rp 0';
+        return;
+    }
+    
+    let total = 0;
+    cartItems.innerHTML = cart.map((item, index) => {
+        total += item.price;
+        return `
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; border-bottom:1px solid #eee; padding-bottom:5px;">
+                <span><strong>${item.name}</strong> (${item.selectedColor})</span>
+                <span>Rp ${item.price.toLocaleString()} <button onclick="removeFromCart(${index})" style="color:red; background:none; border:none; cursor:pointer;">&times;</button></span>
+            </div>
+        `;
+    }).join('');
+    
+    totalPrice.innerText = `Rp ${total.toLocaleString()}`;
+    btnCheckout.style.display = 'block';
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+// Navigasi Modal
+function toggleCart() {
+    const modal = document.getElementById('cart-modal');
+    modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+}
+
+function showCheckout() {
+    document.getElementById('cart-modal').style.display = 'none';
+    document.getElementById('checkout-modal').style.display = 'block';
+    
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById('checkout-total').innerText = `Rp ${total.toLocaleString()}`;
+}
+
+function closeCheckout() {
+    document.getElementById('checkout-modal').style.display = 'none';
+}
+
+// Proses Pembayaran (Final)
+document.getElementById('shipping-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    
+    document.getElementById('checkout-modal').style.display = 'none';
+    document.getElementById('payment-modal').style.display = 'block';
+    document.getElementById('final-amount').innerText = `Rp ${total.toLocaleString()}`;
+    
+    // Reset data
+    cart = [];
+    updateCart();
+});
+
+// Jalankan saat load
+displayProducts();
+</script>
+
+</body>
+</html>
